@@ -14,6 +14,12 @@
 # of this source code without permission is prohibited.
 # ==========================================================
 import asyncio
+# Compatibility fix for libraries expecting a default event loop (Python 3.14+)
+try:
+    asyncio.get_event_loop()
+except RuntimeError:
+    asyncio.set_event_loop(asyncio.new_event_loop())
+
 import time
 import logging
 from logging.handlers import RotatingFileHandler
